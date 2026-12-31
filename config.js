@@ -25,22 +25,22 @@ window.DEFAULT_WEDDING_CONFIG = {
   },
 
   event: {
-    dateISO: "2027-05-20T16:30:00+08:00",
+    dateISO: "2027-05-20T16:30:00-07:00",
     displayDate: {
       zh: "2027年 05月 20日 · 星期四",
       en: "Thursday, May 20, 2027"
     },
     timeRange: "16:30 - 21:30",
     venueName: {
-      zh: "安缦法云 · 兰轩草坪宴会厅",
-      en: "Amanfayun · Orchid Lawn Pavilion"
+      zh: "纳帕谷庄园 · 葡萄园草坪宴会厅",
+      en: "The Estate Yountville · Vineyard Lawn"
     },
     venueAddress: {
-      zh: "中国杭州市西湖区西湖街道法云弄22号",
-      en: "22 Fayun Lane, West Lake District, Hangzhou"
+      zh: "美国加州纳帕谷华盛顿街 6481 号（Napa Valley, CA）",
+      en: "6481 Washington St, Yountville, CA 94599, USA"
     },
-    lat: 30.2392,
-    lng: 120.0975,
+    lat: 38.4016,
+    lng: -122.3608,
     dressCode: {
       zh: "香槟色 / 燕麦白 / 柔和大地色系",
       en: "Champagne, Ivory & Warm Earth Tones"
@@ -114,9 +114,9 @@ window.DEFAULT_WEDDING_CONFIG = {
     webhookUrl: "",
     deadline: { zh: "请于 2027年5月1日 前回复", en: "Kindly reply by May 1, 2027" },
     initialWishes: [
-      { name: "林知夏", guests: 2, status: "attending", message: "从校园看到婚纱，一定要狠狠幸福呀！", time: "2h ago" },
-      { name: "Oliver & Mia", guests: 2, status: "attending", message: "Counting down the days to celebrate you two in Hangzhou!", time: "5h ago" },
-      { name: "陈屿", guests: 1, status: "attending", message: "已订好机票，坐等吃喜糖喝香槟🥂", time: "1d ago" }
+      { name: "Oliver & Mia", guests: 2, status: "attending", message: "Counting down the days to celebrate you two in Napa Valley!", time: "2h ago" },
+      { name: "Sophia Bennett", guests: 2, status: "attending", message: "Obsessed with this 3D wax seal invite! Can't wait to raise a glass with you both.", time: "5h ago" },
+      { name: "林知夏", guests: 2, status: "attending", message: "从校园看到婚纱，一定要狠狠幸福呀！🥂", time: "1d ago" }
     ]
   }
 };

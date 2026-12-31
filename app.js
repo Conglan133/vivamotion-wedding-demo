@@ -331,6 +331,7 @@
     const q = encodeURIComponent(`${venueName} ${venueAddr}`);
     $("mapAmap").textContent = t.amap;
     $("mapAmap").href = `https://uri.amap.com/marker?position=${state.event.lng},${state.event.lat}&name=${encodeURIComponent(venueName)}`;
+    $("mapAmap").style.display = state.lang === "zh" ? "inline-block" : "none";
     $("mapGoogle").textContent = t.gmap;
     $("mapGoogle").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
     $("mapApple").textContent = t.appleMap;
