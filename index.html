@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Live Interactive Preview · 3D Wedding Invitation Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    /* 买家试玩页专属：底部悬浮风格切换条 */
+    .demo-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(18, 19, 24, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+      max-width: 96vw;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .demo-dock::-webkit-scrollbar { display: none; }
+    .demo-chip {
+      border: none;
+      background: transparent;
+      color: #d4d4d8;
+      font-size: 11px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .demo-chip:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .demo-chip.active {
+      background: #f3eadc;
+      color: #161412;
+      font-weight: 600;
+    }
+    .demo-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+    }
+    /* 给底部切换条留出滚动余量 */
+    .invite-footer {
+      padding-bottom: 84px;
+    }
+  </style>
+</head>
+<body>
+  <div id="appShell" class="app-shell pure-mode">
+    <main class="preview-stage">
+      <div id="phoneFrame" class="phone-frame" data-theme="botanical">
+        <div class="grain-overlay"></div>
+        <canvas id="particleCanvas"></canvas>
+
+        <!-- 悬浮控制：中英切换 + 音乐开关 -->
+        <div class="invite-floating-bar">
+          <button id="btnToggleLang" class="float-btn" type="button" title="Switch Language">中文</button>
+          <button id="btnToggleMusic" class="float-btn" type="button" title="Toggle Music">
+            <span class="music-disc">♪</span>
+            <span id="musicStatusText">BGM</span>
+          </button>
+        </div>
+
+        <!-- 3D 火漆印信封开场 -->
+        <section id="envelopeStage" class="envelope-stage">
+          <div class="envelope-kicker" id="envKicker">WEDDING INVITATION</div>
+          <div class="envelope-names-preview" id="envNames"></div>
+
+          <div id="envelope3d" class="envelope-3d-wrap" role="button" tabindex="0" aria-label="Open Wedding Invitation">
+            <div class="envelope-back"></div>
+            <div class="envelope-card-letter">
+              <div class="letter-mini-date" id="envMiniDate"></div>
+              <div class="letter-mini-monogram" id="envMonogram"></div>
+              <div class="letter-mini-note" id="envMiniNote"></div>
+            </div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal" id="waxSeal">E·C</div>
+          </div>
+
+          <div class="envelope-hint" id="envHint">TAP WAX SEAL TO OPEN</div>
+        </section>
+
+        <!-- 请柬主体滚动区 -->
+        <article id="inviteScroll" class="invite-scroll">
+          <section class="hero-section">
+            <div class="hero-bg" id="heroBg"></div>
+            <div class="hero-scrim"></div>
+            <div class="hero-content">
+              <div class="hero-eyebrow" id="heroEyebrow">WE ARE GETTING MARRIED</div>
+              <h1 class="hero-names" id="heroNames"></h1>
+              <p class="hero-tagline" id="heroTagline"></p>
+              <div class="hero-date-pill" id="heroDatePill"></div>
+            </div>
+          </section>
+
+          <section class="section-block reveal-on-scroll">
+            <div class="section-header">
+              <div class="section-en">THE INVITATION</div>
+              <h2 class="section-title" id="secLetterTitle">With All Our Love</h2>
+              <div class="section-divider"></div>
+            </div>
+            <div class="letter-card" id="letterBody"></div>
+          </section>
+
+          <section class="section-block reveal-on-scroll">
+            <div class="section-header">
+              <div class="section-en">COUNTDOWN</div>
+              <h2 class="section-title" id="secCountdownTitle">Counting Down</h2>
+              <div class="section-divider"></div>
+            </div>
+            <div class="countdown-grid">
+              <div class="countdown-box"><div class="countdown-num" id="cdDays">00</div><div class="countdown-label" id="lblDays">DAYS</div></div>
+              <div class="countdown-box"><div class="countdown-num" id="cdHours">00</div><div class="countdown-label" id="lblHours">HRS</div></div>
+              <div class="countdown-box"><div class="countdown-num" id="cdMins">00</div><div class="countdown-label" id="lblMins">MIN</div></div>
+              <div class="countdown-box"><div class="countdown-num" id="cdSecs">00</div><div class="countdown-label" id="lblSecs">SEC</div></div>
+            </div>
+          </section>
+
+          <section class="section-block reveal-on-scroll">
+            <div class="section-header">
+              <div class="section-en">OUR STORY</div>
+              <h2 class="section-title" id="secStoryTitle">Our Love Story</h2>
+              <div class="section-divider"></div>
+            </div>
+            <div class="timeline" id="storyTimeline"></div>
+          </section>
+
+          <section class="section-block reveal-on-scroll">
+            <div class="section-header">
+              <div class="section-en">GALLERY</div>
+              <h2 class="section-title" id="secGalleryTitle">Captured Moments</h2>
+              <div class="section-divider"></div>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+          </section>
+
+          <section class="section-block reveal-on-scroll">
+            <div class="section-header">
+              <div class="section-en">TIMELINE & VENUE</div>
+              <h2 class="section-title" id="secScheduleTitle">Schedule & Venue</h2>
+              <div class="section-divider"></div>
+            </div>
+            <div class="schedule-list" id="scheduleList"></div>
+            <div class="venue-card">
+              <div class="venue-name" id="venueName"></div>
+              <div class="venue-addr" id="venueAddr"></div>
+              <div class="venue-dress" id="venueDress"></div>
+              <div class="map-actions">
+                <a id="mapAmap" class="btn-outline" target="_blank" rel="noopener">Amap</a>
+                <a id="mapGoogle" class="btn-outline" target="_blank" rel="noopener">Google Maps</a>
+                <a id="mapApple" class="btn-outline" target="_blank" rel="noopener">Apple Maps</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="section-block reveal-on-scroll">
+            <div class="section-header">
+              <div class="section-en">R.S.V.P & WISHES</div>
+              <h2 class="section-title" id="secRsvpTitle">R.S.V.P & Wishes</h2>
+              <div class="section-divider"></div>
+            </div>
+            <form id="rsvpForm" class="rsvp-form">
+              <div class="rsvp-deadline" id="rsvpDeadline"></div>
+              <input id="rsvpName" class="form-input" type="text" required placeholder="Your Full Name" />
+              <div class="form-row-2">
+                <select id="rsvpStatus" class="form-select">
+                  <option value="attending">Joyfully Accepts</option>
+                  <option value="declined">Regretfully Declines</option>
+                </select>
+                <select id="rsvpGuests" class="form-select">
+                  <option value="1">1 Guest(s)</option>
+                  <option value="2">2 Guest(s)</option>
+                  <option value="3">3 Guest(s)</option>
+                  <option value="4">4+ Guest(s)</option>
+                </select>
+              </div>
+              <textarea id="rsvpMessage" class="form-textarea" rows="3" placeholder="Leave a warm wish or dietary note..."></textarea>
+              <button class="btn-primary" id="btnSubmitRsvp" type="submit">Send RSVP & Wish</button>
+              <div class="rsvp-feedback" id="rsvpFeedback"></div>
+            </form>
+            <div class="wishes-list" id="wishesList"></div>
+          </section>
+
+          <footer class="invite-footer" id="inviteFooter">E & C · WITH LOVE FOREVER</footer>
+        </article>
+
+        <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+          <img id="lightboxImg" src="" alt="Gallery Preview" />
+          <div id="lightboxCaption" class="lightbox-caption"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 买家试玩专用：底部 6 套风格一键切换 + 重播拆信封 -->
+  <nav class="demo-dock" id="demoDock" aria-label="Theme Switcher">
+    <button class="demo-chip" data-demo-theme="botanical" type="button">🌿 Sage</button>
+    <button class="demo-chip" data-demo-theme="vogue" type="button">🗞️ Vogue</button>
+    <button class="demo-chip" data-demo-theme="editorial" type="button">🤍 Cream</button>
+    <button class="demo-chip" data-demo-theme="cinema" type="button">🎞️ 35mm</button>
+    <button class="demo-chip" data-demo-theme="imperialred" type="button">🧧 Red Gold</button>
+    <button class="demo-chip" data-demo-theme="neochinese" type="button">🏮 Song</button>
+    <span class="demo-divider"></span>
+    <button class="demo-chip" id="btnDemoReplay" type="button">✉️ Replay</button>
+  </nav>
+
+  <script src="./config.js"></script>
+  <script>
+    // 支持 URL 参数直达指定主题与语言，如 demo.html?theme=vogue&lang=en
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const validThemes = ["editorial", "imperialred", "neochinese", "botanical", "vogue", "cinema"];
+      const theme = params.get("theme");
+      const lang = params.get("lang");
+      window.DEFAULT_WEDDING_CONFIG.studioMode = false;
+      window.DEFAULT_WEDDING_CONFIG.lang = lang === "zh" ? "zh" : "en";
+      window.DEFAULT_WEDDING_CONFIG.theme = validThemes.includes(theme) ? theme : "botanical";
+    })();
+  </script>
+  <script src="./app.js"></script>
+  <script>
+    // 绑定底部试玩切换条
+    document.addEventListener("DOMContentLoaded", function () {
+      const frame = document.getElementById("phoneFrame");
+      const chips = document.querySelectorAll("[data-demo-theme]");
+
+      function syncActive(theme) {
+        chips.forEach((c) => c.classList.toggle("active", c.dataset.demoTheme === theme));
+      }
+      syncActive(frame.getAttribute("data-theme"));
+
+      chips.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.dataset.demoTheme;
+          frame.setAttribute("data-theme", next);
+          syncActive(next);
+          // 顺手更新地址栏，方便买家分享给伴侣
+          const url = new URL(window.location.href);
+          url.searchParams.set("theme", next);
+          window.history.replaceState({}, "", url);
+        });
+      });
+
+      document.getElementById("btnDemoReplay").addEventListener("click", () => {
+        document.getElementById("envelope3d").classList.remove("is-opening");
+        document.getElementById("envelopeStage").classList.remove("opened");
+        document.getElementById("inviteScroll").scrollTop = 0;
+      });
+    });
+  </script>
+</body>
+</html>
