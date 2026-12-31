@@ -48,8 +48,8 @@ window.DEFAULT_WEDDING_CONFIG = {
   },
 
   media: {
-    // 精选高质感婚礼摄影占位图（支持工作台直接上传本地照片转为离线 DataURL）
-    heroImage: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1080&q=85",
+    // 精选高质感露脸婚纱主图（支持工作台直接上传本地照片转为离线 DataURL）
+    heroImage: "./assets/hero-couple.jpg",
     bgmUrl: "", // 留空则使用内置 Web Audio 柔和钢琴八音盒氛围旋律，填入 MP3 链接则自动播放自定义音乐
     bgmTitle: {
       zh: "Clair de Lune · 婚礼八音盒",

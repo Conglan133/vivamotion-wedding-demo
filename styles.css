@@ -547,8 +547,8 @@ html, body {
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center;
-  transform: scale(1.04);
+  background-position: center 18%;
+  transform: scale(1.03);
   transition: transform 8s ease-out;
 }
 .invite-scroll.revealed .hero-bg {
